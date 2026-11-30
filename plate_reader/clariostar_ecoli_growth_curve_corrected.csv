@@ -1,0 +1,601 @@
+time_s,time_hours,condition,well,raw_od600,background_mean_od600,corrected_od600
+0,0.0000,"Positive control (corrected by Negative control)",B07,1.251,1.584333,-0.333333
+600,0.1667,"Positive control (corrected by Negative control)",B07,1.28,1.485000,-0.205000
+1200,0.3333,"Positive control (corrected by Negative control)",B07,1.289,1.557000,-0.268000
+1800,0.5000,"Positive control (corrected by Negative control)",B07,1.295,1.609000,-0.314000
+2400,0.6667,"Positive control (corrected by Negative control)",B07,1.329,1.652333,-0.323333
+3000,0.8333,"Positive control (corrected by Negative control)",B07,1.377,1.699333,-0.322333
+3600,1.0000,"Positive control (corrected by Negative control)",B07,1.456,1.737667,-0.281667
+4200,1.1667,"Positive control (corrected by Negative control)",B07,1.494,1.763333,-0.269333
+4800,1.3333,"Positive control (corrected by Negative control)",B07,1.555,1.800333,-0.245333
+5400,1.5000,"Positive control (corrected by Negative control)",B07,1.669,1.830000,-0.161000
+6000,1.6667,"Positive control (corrected by Negative control)",B07,1.769,1.852667,-0.083667
+6600,1.8333,"Positive control (corrected by Negative control)",B07,1.874,1.864000,0.010000
+7200,2.0000,"Positive control (corrected by Negative control)",B07,1.996,1.880333,0.115667
+7800,2.1667,"Positive control (corrected by Negative control)",B07,2.071,1.895333,0.175667
+8400,2.3333,"Positive control (corrected by Negative control)",B07,2.2,1.920333,0.279667
+9000,2.5000,"Positive control (corrected by Negative control)",B07,2.303,1.930667,0.372333
+9600,2.6667,"Positive control (corrected by Negative control)",B07,2.361,1.944000,0.417000
+10200,2.8333,"Positive control (corrected by Negative control)",B07,2.438,1.955333,0.482667
+10800,3.0000,"Positive control (corrected by Negative control)",B07,2.502,1.975333,0.526667
+11400,3.1667,"Positive control (corrected by Negative control)",B07,2.561,1.980333,0.580667
+12000,3.3333,"Positive control (corrected by Negative control)",B07,2.617,1.995000,0.622000
+12600,3.5000,"Positive control (corrected by Negative control)",B07,2.628,1.985000,0.643000
+13200,3.6667,"Positive control (corrected by Negative control)",B07,2.692,2.004667,0.687333
+13800,3.8333,"Positive control (corrected by Negative control)",B07,2.687,2.015333,0.671667
+14400,4.0000,"Positive control (corrected by Negative control)",B07,2.73,2.031000,0.699000
+15000,4.1667,"Positive control (corrected by Negative control)",B07,2.798,2.046667,0.751333
+15600,4.3333,"Positive control (corrected by Negative control)",B07,2.791,2.053333,0.737667
+16200,4.5000,"Positive control (corrected by Negative control)",B07,2.83,2.058333,0.771667
+16800,4.6667,"Positive control (corrected by Negative control)",B07,2.857,2.078333,0.778667
+17400,4.8333,"Positive control (corrected by Negative control)",B07,2.889,2.084333,0.804667
+18000,5.0000,"Positive control (corrected by Negative control)",B07,2.921,2.083000,0.838000
+18600,5.1667,"Positive control (corrected by Negative control)",B07,2.932,2.101667,0.830333
+19200,5.3333,"Positive control (corrected by Negative control)",B07,2.956,2.112000,0.844000
+19800,5.5000,"Positive control (corrected by Negative control)",B07,2.979,2.128667,0.850333
+20400,5.6667,"Positive control (corrected by Negative control)",B07,2.992,2.135333,0.856667
+21000,5.8333,"Positive control (corrected by Negative control)",B07,3.008,2.137667,0.870333
+21600,6.0000,"Positive control (corrected by Negative control)",B07,3.033,2.135000,0.898000
+22200,6.1667,"Positive control (corrected by Negative control)",B07,3.045,2.152667,0.892333
+22800,6.3333,"Positive control (corrected by Negative control)",B07,3.093,2.161333,0.931667
+23400,6.5000,"Positive control (corrected by Negative control)",B07,3.125,2.173000,0.952000
+24000,6.6667,"Positive control (corrected by Negative control)",B07,3.159,2.213333,0.945667
+24600,6.8333,"Positive control (corrected by Negative control)",B07,3.157,2.219667,0.937333
+25200,7.0000,"Positive control (corrected by Negative control)",B07,3.195,2.229333,0.965667
+25800,7.1667,"Positive control (corrected by Negative control)",B07,3.22,2.251333,0.968667
+26400,7.3333,"Positive control (corrected by Negative control)",B07,3.244,2.260333,0.983667
+27000,7.5000,"Positive control (corrected by Negative control)",B07,3.256,2.281000,0.975000
+27600,7.6667,"Positive control (corrected by Negative control)",B07,3.301,2.309000,0.992000
+28200,7.8333,"Positive control (corrected by Negative control)",B07,3.302,2.305333,0.996667
+28800,8.0000,"Positive control (corrected by Negative control)",B07,3.32,2.324333,0.995667
+29400,8.1667,"Positive control (corrected by Negative control)",B07,3.353,2.343667,1.009333
+0,0.0000,"Positive control (corrected by Negative control)",C07,1.274,1.584333,-0.310333
+600,0.1667,"Positive control (corrected by Negative control)",C07,1.309,1.485000,-0.176000
+1200,0.3333,"Positive control (corrected by Negative control)",C07,1.314,1.557000,-0.243000
+1800,0.5000,"Positive control (corrected by Negative control)",C07,1.345,1.609000,-0.264000
+2400,0.6667,"Positive control (corrected by Negative control)",C07,1.422,1.652333,-0.230333
+3000,0.8333,"Positive control (corrected by Negative control)",C07,1.467,1.699333,-0.232333
+3600,1.0000,"Positive control (corrected by Negative control)",C07,1.512,1.737667,-0.225667
+4200,1.1667,"Positive control (corrected by Negative control)",C07,1.651,1.763333,-0.112333
+4800,1.3333,"Positive control (corrected by Negative control)",C07,1.738,1.800333,-0.062333
+5400,1.5000,"Positive control (corrected by Negative control)",C07,1.851,1.830000,0.021000
+6000,1.6667,"Positive control (corrected by Negative control)",C07,1.927,1.852667,0.074333
+6600,1.8333,"Positive control (corrected by Negative control)",C07,1.983,1.864000,0.119000
+7200,2.0000,"Positive control (corrected by Negative control)",C07,2.006,1.880333,0.125667
+7800,2.1667,"Positive control (corrected by Negative control)",C07,2.052,1.895333,0.156667
+8400,2.3333,"Positive control (corrected by Negative control)",C07,2.119,1.920333,0.198667
+9000,2.5000,"Positive control (corrected by Negative control)",C07,2.174,1.930667,0.243333
+9600,2.6667,"Positive control (corrected by Negative control)",C07,2.218,1.944000,0.274000
+10200,2.8333,"Positive control (corrected by Negative control)",C07,2.289,1.955333,0.333667
+10800,3.0000,"Positive control (corrected by Negative control)",C07,2.323,1.975333,0.347667
+11400,3.1667,"Positive control (corrected by Negative control)",C07,2.349,1.980333,0.368667
+12000,3.3333,"Positive control (corrected by Negative control)",C07,2.393,1.995000,0.398000
+12600,3.5000,"Positive control (corrected by Negative control)",C07,2.456,1.985000,0.471000
+13200,3.6667,"Positive control (corrected by Negative control)",C07,2.464,2.004667,0.459333
+13800,3.8333,"Positive control (corrected by Negative control)",C07,2.496,2.015333,0.480667
+14400,4.0000,"Positive control (corrected by Negative control)",C07,2.499,2.031000,0.468000
+15000,4.1667,"Positive control (corrected by Negative control)",C07,2.53,2.046667,0.483333
+15600,4.3333,"Positive control (corrected by Negative control)",C07,2.568,2.053333,0.514667
+16200,4.5000,"Positive control (corrected by Negative control)",C07,2.606,2.058333,0.547667
+16800,4.6667,"Positive control (corrected by Negative control)",C07,2.592,2.078333,0.513667
+17400,4.8333,"Positive control (corrected by Negative control)",C07,2.624,2.084333,0.539667
+18000,5.0000,"Positive control (corrected by Negative control)",C07,2.659,2.083000,0.576000
+18600,5.1667,"Positive control (corrected by Negative control)",C07,2.684,2.101667,0.582333
+19200,5.3333,"Positive control (corrected by Negative control)",C07,2.707,2.112000,0.595000
+19800,5.5000,"Positive control (corrected by Negative control)",C07,2.748,2.128667,0.619333
+20400,5.6667,"Positive control (corrected by Negative control)",C07,2.745,2.135333,0.609667
+21000,5.8333,"Positive control (corrected by Negative control)",C07,2.77,2.137667,0.632333
+21600,6.0000,"Positive control (corrected by Negative control)",C07,2.808,2.135000,0.673000
+22200,6.1667,"Positive control (corrected by Negative control)",C07,2.818,2.152667,0.665333
+22800,6.3333,"Positive control (corrected by Negative control)",C07,2.847,2.161333,0.685667
+23400,6.5000,"Positive control (corrected by Negative control)",C07,2.874,2.173000,0.701000
+24000,6.6667,"Positive control (corrected by Negative control)",C07,2.896,2.213333,0.682667
+24600,6.8333,"Positive control (corrected by Negative control)",C07,2.894,2.219667,0.674333
+25200,7.0000,"Positive control (corrected by Negative control)",C07,2.929,2.229333,0.699667
+25800,7.1667,"Positive control (corrected by Negative control)",C07,2.963,2.251333,0.711667
+26400,7.3333,"Positive control (corrected by Negative control)",C07,2.971,2.260333,0.710667
+27000,7.5000,"Positive control (corrected by Negative control)",C07,2.991,2.281000,0.710000
+27600,7.6667,"Positive control (corrected by Negative control)",C07,3.023,2.309000,0.714000
+28200,7.8333,"Positive control (corrected by Negative control)",C07,3.05,2.305333,0.744667
+28800,8.0000,"Positive control (corrected by Negative control)",C07,3.08,2.324333,0.755667
+29400,8.1667,"Positive control (corrected by Negative control)",C07,3.086,2.343667,0.742333
+0,0.0000,"Positive control (corrected by Negative control)",D07,1.393,1.584333,-0.191333
+600,0.1667,"Positive control (corrected by Negative control)",D07,1.415,1.485000,-0.070000
+1200,0.3333,"Positive control (corrected by Negative control)",D07,1.436,1.557000,-0.121000
+1800,0.5000,"Positive control (corrected by Negative control)",D07,1.498,1.609000,-0.111000
+2400,0.6667,"Positive control (corrected by Negative control)",D07,1.543,1.652333,-0.109333
+3000,0.8333,"Positive control (corrected by Negative control)",D07,1.593,1.699333,-0.106333
+3600,1.0000,"Positive control (corrected by Negative control)",D07,1.649,1.737667,-0.088667
+4200,1.1667,"Positive control (corrected by Negative control)",D07,1.762,1.763333,-0.001333
+4800,1.3333,"Positive control (corrected by Negative control)",D07,1.902,1.800333,0.101667
+5400,1.5000,"Positive control (corrected by Negative control)",D07,2.063,1.830000,0.233000
+6000,1.6667,"Positive control (corrected by Negative control)",D07,2.205,1.852667,0.352333
+6600,1.8333,"Positive control (corrected by Negative control)",D07,2.364,1.864000,0.500000
+7200,2.0000,"Positive control (corrected by Negative control)",D07,2.465,1.880333,0.584667
+7800,2.1667,"Positive control (corrected by Negative control)",D07,2.515,1.895333,0.619667
+8400,2.3333,"Positive control (corrected by Negative control)",D07,2.576,1.920333,0.655667
+9000,2.5000,"Positive control (corrected by Negative control)",D07,2.641,1.930667,0.710333
+9600,2.6667,"Positive control (corrected by Negative control)",D07,2.667,1.944000,0.723000
+10200,2.8333,"Positive control (corrected by Negative control)",D07,2.741,1.955333,0.785667
+10800,3.0000,"Positive control (corrected by Negative control)",D07,2.749,1.975333,0.773667
+11400,3.1667,"Positive control (corrected by Negative control)",D07,2.778,1.980333,0.797667
+12000,3.3333,"Positive control (corrected by Negative control)",D07,2.822,1.995000,0.827000
+12600,3.5000,"Positive control (corrected by Negative control)",D07,2.771,1.985000,0.786000
+13200,3.6667,"Positive control (corrected by Negative control)",D07,2.753,2.004667,0.748333
+13800,3.8333,"Positive control (corrected by Negative control)",D07,2.793,2.015333,0.777667
+14400,4.0000,"Positive control (corrected by Negative control)",D07,2.807,2.031000,0.776000
+15000,4.1667,"Positive control (corrected by Negative control)",D07,2.797,2.046667,0.750333
+15600,4.3333,"Positive control (corrected by Negative control)",D07,2.802,2.053333,0.748667
+16200,4.5000,"Positive control (corrected by Negative control)",D07,2.833,2.058333,0.774667
+16800,4.6667,"Positive control (corrected by Negative control)",D07,2.858,2.078333,0.779667
+17400,4.8333,"Positive control (corrected by Negative control)",D07,2.885,2.084333,0.800667
+18000,5.0000,"Positive control (corrected by Negative control)",D07,2.889,2.083000,0.806000
+18600,5.1667,"Positive control (corrected by Negative control)",D07,2.881,2.101667,0.779333
+19200,5.3333,"Positive control (corrected by Negative control)",D07,2.899,2.112000,0.787000
+19800,5.5000,"Positive control (corrected by Negative control)",D07,2.907,2.128667,0.778333
+20400,5.6667,"Positive control (corrected by Negative control)",D07,2.982,2.135333,0.846667
+21000,5.8333,"Positive control (corrected by Negative control)",D07,3.015,2.137667,0.877333
+21600,6.0000,"Positive control (corrected by Negative control)",D07,3.026,2.135000,0.891000
+22200,6.1667,"Positive control (corrected by Negative control)",D07,3.048,2.152667,0.895333
+22800,6.3333,"Positive control (corrected by Negative control)",D07,3.062,2.161333,0.900667
+23400,6.5000,"Positive control (corrected by Negative control)",D07,3.079,2.173000,0.906000
+24000,6.6667,"Positive control (corrected by Negative control)",D07,3.097,2.213333,0.883667
+24600,6.8333,"Positive control (corrected by Negative control)",D07,3.104,2.219667,0.884333
+25200,7.0000,"Positive control (corrected by Negative control)",D07,3.123,2.229333,0.893667
+25800,7.1667,"Positive control (corrected by Negative control)",D07,3.16,2.251333,0.908667
+26400,7.3333,"Positive control (corrected by Negative control)",D07,3.185,2.260333,0.924667
+27000,7.5000,"Positive control (corrected by Negative control)",D07,3.194,2.281000,0.913000
+27600,7.6667,"Positive control (corrected by Negative control)",D07,3.207,2.309000,0.898000
+28200,7.8333,"Positive control (corrected by Negative control)",D07,3.246,2.305333,0.940667
+28800,8.0000,"Positive control (corrected by Negative control)",D07,3.257,2.324333,0.932667
+29400,8.1667,"Positive control (corrected by Negative control)",D07,3.285,2.343667,0.941333
+0,0.0000,"Sample X1 (corrected by Standard S1)",B08,0.648,0.257333,0.390667
+600,0.1667,"Sample X1 (corrected by Standard S1)",B08,0.684,0.256000,0.428000
+1200,0.3333,"Sample X1 (corrected by Standard S1)",B08,0.699,0.255333,0.443667
+1800,0.5000,"Sample X1 (corrected by Standard S1)",B08,1.379,0.255000,1.124000
+2400,0.6667,"Sample X1 (corrected by Standard S1)",B08,0.739,0.255000,0.484000
+3000,0.8333,"Sample X1 (corrected by Standard S1)",B08,0.699,0.255333,0.443667
+3600,1.0000,"Sample X1 (corrected by Standard S1)",B08,0.739,0.254667,0.484333
+4200,1.1667,"Sample X1 (corrected by Standard S1)",B08,0.84,0.255667,0.584333
+4800,1.3333,"Sample X1 (corrected by Standard S1)",B08,0.992,0.257667,0.734333
+5400,1.5000,"Sample X1 (corrected by Standard S1)",B08,1.053,0.256333,0.796667
+6000,1.6667,"Sample X1 (corrected by Standard S1)",B08,1.139,0.256667,0.882333
+6600,1.8333,"Sample X1 (corrected by Standard S1)",B08,1.212,0.256333,0.955667
+7200,2.0000,"Sample X1 (corrected by Standard S1)",B08,1.277,0.254000,1.023000
+7800,2.1667,"Sample X1 (corrected by Standard S1)",B08,1.328,0.254333,1.073667
+8400,2.3333,"Sample X1 (corrected by Standard S1)",B08,1.389,0.254333,1.134667
+9000,2.5000,"Sample X1 (corrected by Standard S1)",B08,1.429,0.254333,1.174667
+9600,2.6667,"Sample X1 (corrected by Standard S1)",B08,1.498,0.255667,1.242333
+10200,2.8333,"Sample X1 (corrected by Standard S1)",B08,1.591,0.255333,1.335667
+10800,3.0000,"Sample X1 (corrected by Standard S1)",B08,1.684,0.255333,1.428667
+11400,3.1667,"Sample X1 (corrected by Standard S1)",B08,1.71,0.255333,1.454667
+12000,3.3333,"Sample X1 (corrected by Standard S1)",B08,1.77,0.255000,1.515000
+12600,3.5000,"Sample X1 (corrected by Standard S1)",B08,1.888,0.253667,1.634333
+13200,3.6667,"Sample X1 (corrected by Standard S1)",B08,1.914,0.255000,1.659000
+13800,3.8333,"Sample X1 (corrected by Standard S1)",B08,1.881,0.254000,1.627000
+14400,4.0000,"Sample X1 (corrected by Standard S1)",B08,1.831,0.253667,1.577333
+15000,4.1667,"Sample X1 (corrected by Standard S1)",B08,1.809,0.254000,1.555000
+15600,4.3333,"Sample X1 (corrected by Standard S1)",B08,1.774,0.255000,1.519000
+16200,4.5000,"Sample X1 (corrected by Standard S1)",B08,1.697,0.255000,1.442000
+16800,4.6667,"Sample X1 (corrected by Standard S1)",B08,1.644,0.255333,1.388667
+17400,4.8333,"Sample X1 (corrected by Standard S1)",B08,1.59,0.254667,1.335333
+18000,5.0000,"Sample X1 (corrected by Standard S1)",B08,1.537,0.254667,1.282333
+18600,5.1667,"Sample X1 (corrected by Standard S1)",B08,1.467,0.255000,1.212000
+19200,5.3333,"Sample X1 (corrected by Standard S1)",B08,1.422,0.254000,1.168000
+19800,5.5000,"Sample X1 (corrected by Standard S1)",B08,1.475,0.257333,1.217667
+20400,5.6667,"Sample X1 (corrected by Standard S1)",B08,1.632,0.254000,1.378000
+21000,5.8333,"Sample X1 (corrected by Standard S1)",B08,1.819,0.254000,1.565000
+21600,6.0000,"Sample X1 (corrected by Standard S1)",B08,2.05,0.254333,1.795667
+22200,6.1667,"Sample X1 (corrected by Standard S1)",B08,2.207,0.255000,1.952000
+22800,6.3333,"Sample X1 (corrected by Standard S1)",B08,2.354,0.255333,2.098667
+23400,6.5000,"Sample X1 (corrected by Standard S1)",B08,2.521,0.254667,2.266333
+24000,6.6667,"Sample X1 (corrected by Standard S1)",B08,2.595,0.255000,2.340000
+24600,6.8333,"Sample X1 (corrected by Standard S1)",B08,2.672,0.254000,2.418000
+25200,7.0000,"Sample X1 (corrected by Standard S1)",B08,2.69,0.254333,2.435667
+25800,7.1667,"Sample X1 (corrected by Standard S1)",B08,2.695,0.255000,2.440000
+26400,7.3333,"Sample X1 (corrected by Standard S1)",B08,2.729,0.254000,2.475000
+27000,7.5000,"Sample X1 (corrected by Standard S1)",B08,2.709,0.254333,2.454667
+27600,7.6667,"Sample X1 (corrected by Standard S1)",B08,2.753,0.256000,2.497000
+28200,7.8333,"Sample X1 (corrected by Standard S1)",B08,2.79,0.254667,2.535333
+28800,8.0000,"Sample X1 (corrected by Standard S1)",B08,2.813,0.254000,2.559000
+29400,8.1667,"Sample X1 (corrected by Standard S1)",B08,2.898,0.255000,2.643000
+0,0.0000,"Sample X1 (corrected by Standard S1)",C08,2.005,0.257333,1.747667
+600,0.1667,"Sample X1 (corrected by Standard S1)",C08,2.304,0.256000,2.048000
+1200,0.3333,"Sample X1 (corrected by Standard S1)",C08,2.126,0.255333,1.870667
+1800,0.5000,"Sample X1 (corrected by Standard S1)",C08,2.014,0.255000,1.759000
+2400,0.6667,"Sample X1 (corrected by Standard S1)",C08,2.05,0.255000,1.795000
+3000,0.8333,"Sample X1 (corrected by Standard S1)",C08,2.087,0.255333,1.831667
+3600,1.0000,"Sample X1 (corrected by Standard S1)",C08,2.011,0.254667,1.756333
+4200,1.1667,"Sample X1 (corrected by Standard S1)",C08,2.021,0.255667,1.765333
+4800,1.3333,"Sample X1 (corrected by Standard S1)",C08,2.068,0.257667,1.810333
+5400,1.5000,"Sample X1 (corrected by Standard S1)",C08,2.103,0.256333,1.846667
+6000,1.6667,"Sample X1 (corrected by Standard S1)",C08,2.114,0.256667,1.857333
+6600,1.8333,"Sample X1 (corrected by Standard S1)",C08,2.127,0.256333,1.870667
+7200,2.0000,"Sample X1 (corrected by Standard S1)",C08,2.121,0.254000,1.867000
+7800,2.1667,"Sample X1 (corrected by Standard S1)",C08,2.212,0.254333,1.957667
+8400,2.3333,"Sample X1 (corrected by Standard S1)",C08,2.308,0.254333,2.053667
+9000,2.5000,"Sample X1 (corrected by Standard S1)",C08,2.322,0.254333,2.067667
+9600,2.6667,"Sample X1 (corrected by Standard S1)",C08,2.309,0.255667,2.053333
+10200,2.8333,"Sample X1 (corrected by Standard S1)",C08,2.321,0.255333,2.065667
+10800,3.0000,"Sample X1 (corrected by Standard S1)",C08,2.307,0.255333,2.051667
+11400,3.1667,"Sample X1 (corrected by Standard S1)",C08,2.322,0.255333,2.066667
+12000,3.3333,"Sample X1 (corrected by Standard S1)",C08,2.33,0.255000,2.075000
+12600,3.5000,"Sample X1 (corrected by Standard S1)",C08,2.408,0.253667,2.154333
+13200,3.6667,"Sample X1 (corrected by Standard S1)",C08,2.508,0.255000,2.253000
+13800,3.8333,"Sample X1 (corrected by Standard S1)",C08,2.645,0.254000,2.391000
+14400,4.0000,"Sample X1 (corrected by Standard S1)",C08,2.729,0.253667,2.475333
+15000,4.1667,"Sample X1 (corrected by Standard S1)",C08,2.843,0.254000,2.589000
+15600,4.3333,"Sample X1 (corrected by Standard S1)",C08,2.973,0.255000,2.718000
+16200,4.5000,"Sample X1 (corrected by Standard S1)",C08,3.101,0.255000,2.846000
+16800,4.6667,"Sample X1 (corrected by Standard S1)",C08,3.231,0.255333,2.975667
+17400,4.8333,"Sample X1 (corrected by Standard S1)",C08,3.314,0.254667,3.059333
+18000,5.0000,"Sample X1 (corrected by Standard S1)",C08,3.404,0.254667,3.149333
+18600,5.1667,"Sample X1 (corrected by Standard S1)",C08,3.478,0.255000,3.223000
+19200,5.3333,"Sample X1 (corrected by Standard S1)",C08,3.501,0.254000,3.247000
+19800,5.5000,"Sample X1 (corrected by Standard S1)",C08,3.558,0.257333,3.300667
+20400,5.6667,"Sample X1 (corrected by Standard S1)",C08,3.567,0.254000,3.313000
+21000,5.8333,"Sample X1 (corrected by Standard S1)",C08,3.549,0.254000,3.295000
+21600,6.0000,"Sample X1 (corrected by Standard S1)",C08,3.556,0.254333,3.301667
+22200,6.1667,"Sample X1 (corrected by Standard S1)",C08,3.667,0.255000,3.412000
+22800,6.3333,"Sample X1 (corrected by Standard S1)",C08,3.628,0.255333,3.372667
+23400,6.5000,"Sample X1 (corrected by Standard S1)",C08,3.644,0.254667,3.389333
+24000,6.6667,"Sample X1 (corrected by Standard S1)",C08,3.697,0.255000,3.442000
+24600,6.8333,"Sample X1 (corrected by Standard S1)",C08,3.663,0.254000,3.409000
+25200,7.0000,"Sample X1 (corrected by Standard S1)",C08,3.74,0.254333,3.485667
+25800,7.1667,"Sample X1 (corrected by Standard S1)",C08,3.786,0.255000,3.531000
+26400,7.3333,"Sample X1 (corrected by Standard S1)",C08,3.907,0.254000,3.653000
+27000,7.5000,"Sample X1 (corrected by Standard S1)",C08,3.854,0.254333,3.599667
+27600,7.6667,"Sample X1 (corrected by Standard S1)",C08,3.86,0.256000,3.604000
+28200,7.8333,"Sample X1 (corrected by Standard S1)",C08,3.876,0.254667,3.621333
+28800,8.0000,"Sample X1 (corrected by Standard S1)",C08,3.891,0.254000,3.637000
+29400,8.1667,"Sample X1 (corrected by Standard S1)",C08,3.912,0.255000,3.657000
+0,0.0000,"Sample X1 (corrected by Standard S1)",D08,1.195,0.257333,0.937667
+600,0.1667,"Sample X1 (corrected by Standard S1)",D08,1.772,0.256000,1.516000
+1200,0.3333,"Sample X1 (corrected by Standard S1)",D08,2.262,0.255333,2.006667
+1800,0.5000,"Sample X1 (corrected by Standard S1)",D08,2.316,0.255000,2.061000
+2400,0.6667,"Sample X1 (corrected by Standard S1)",D08,2.353,0.255000,2.098000
+3000,0.8333,"Sample X1 (corrected by Standard S1)",D08,2.287,0.255333,2.031667
+3600,1.0000,"Sample X1 (corrected by Standard S1)",D08,2.35,0.254667,2.095333
+4200,1.1667,"Sample X1 (corrected by Standard S1)",D08,2.307,0.255667,2.051333
+4800,1.3333,"Sample X1 (corrected by Standard S1)",D08,2.413,0.257667,2.155333
+5400,1.5000,"Sample X1 (corrected by Standard S1)",D08,2.399,0.256333,2.142667
+6000,1.6667,"Sample X1 (corrected by Standard S1)",D08,2.34,0.256667,2.083333
+6600,1.8333,"Sample X1 (corrected by Standard S1)",D08,2.094,0.256333,1.837667
+7200,2.0000,"Sample X1 (corrected by Standard S1)",D08,2.014,0.254000,1.760000
+7800,2.1667,"Sample X1 (corrected by Standard S1)",D08,1.797,0.254333,1.542667
+8400,2.3333,"Sample X1 (corrected by Standard S1)",D08,1.624,0.254333,1.369667
+9000,2.5000,"Sample X1 (corrected by Standard S1)",D08,1.553,0.254333,1.298667
+9600,2.6667,"Sample X1 (corrected by Standard S1)",D08,1.551,0.255667,1.295333
+10200,2.8333,"Sample X1 (corrected by Standard S1)",D08,1.651,0.255333,1.395667
+10800,3.0000,"Sample X1 (corrected by Standard S1)",D08,1.675,0.255333,1.419667
+11400,3.1667,"Sample X1 (corrected by Standard S1)",D08,1.842,0.255333,1.586667
+12000,3.3333,"Sample X1 (corrected by Standard S1)",D08,2.026,0.255000,1.771000
+12600,3.5000,"Sample X1 (corrected by Standard S1)",D08,2.115,0.253667,1.861333
+13200,3.6667,"Sample X1 (corrected by Standard S1)",D08,2.204,0.255000,1.949000
+13800,3.8333,"Sample X1 (corrected by Standard S1)",D08,2.339,0.254000,2.085000
+14400,4.0000,"Sample X1 (corrected by Standard S1)",D08,2.395,0.253667,2.141333
+15000,4.1667,"Sample X1 (corrected by Standard S1)",D08,2.439,0.254000,2.185000
+15600,4.3333,"Sample X1 (corrected by Standard S1)",D08,2.569,0.255000,2.314000
+16200,4.5000,"Sample X1 (corrected by Standard S1)",D08,2.605,0.255000,2.350000
+16800,4.6667,"Sample X1 (corrected by Standard S1)",D08,2.567,0.255333,2.311667
+17400,4.8333,"Sample X1 (corrected by Standard S1)",D08,2.648,0.254667,2.393333
+18000,5.0000,"Sample X1 (corrected by Standard S1)",D08,2.728,0.254667,2.473333
+18600,5.1667,"Sample X1 (corrected by Standard S1)",D08,2.761,0.255000,2.506000
+19200,5.3333,"Sample X1 (corrected by Standard S1)",D08,2.783,0.254000,2.529000
+19800,5.5000,"Sample X1 (corrected by Standard S1)",D08,2.897,0.257333,2.639667
+20400,5.6667,"Sample X1 (corrected by Standard S1)",D08,2.933,0.254000,2.679000
+21000,5.8333,"Sample X1 (corrected by Standard S1)",D08,2.942,0.254000,2.688000
+21600,6.0000,"Sample X1 (corrected by Standard S1)",D08,2.957,0.254333,2.702667
+22200,6.1667,"Sample X1 (corrected by Standard S1)",D08,2.999,0.255000,2.744000
+22800,6.3333,"Sample X1 (corrected by Standard S1)",D08,3,0.255333,2.744667
+23400,6.5000,"Sample X1 (corrected by Standard S1)",D08,3.079,0.254667,2.824333
+24000,6.6667,"Sample X1 (corrected by Standard S1)",D08,3.152,0.255000,2.897000
+24600,6.8333,"Sample X1 (corrected by Standard S1)",D08,3.26,0.254000,3.006000
+25200,7.0000,"Sample X1 (corrected by Standard S1)",D08,3.323,0.254333,3.068667
+25800,7.1667,"Sample X1 (corrected by Standard S1)",D08,3.408,0.255000,3.153000
+26400,7.3333,"Sample X1 (corrected by Standard S1)",D08,3.386,0.254000,3.132000
+27000,7.5000,"Sample X1 (corrected by Standard S1)",D08,3.446,0.254333,3.191667
+27600,7.6667,"Sample X1 (corrected by Standard S1)",D08,3.548,0.256000,3.292000
+28200,7.8333,"Sample X1 (corrected by Standard S1)",D08,3.592,0.254667,3.337333
+28800,8.0000,"Sample X1 (corrected by Standard S1)",D08,3.612,0.254000,3.358000
+29400,8.1667,"Sample X1 (corrected by Standard S1)",D08,3.684,0.255000,3.429000
+0,0.0000,"Sample X2 (corrected by Standard S2)",B09,1.094,0.553667,0.540333
+600,0.1667,"Sample X2 (corrected by Standard S2)",B09,1.35,0.521333,0.828667
+1200,0.3333,"Sample X2 (corrected by Standard S2)",B09,1.506,0.498333,1.007667
+1800,0.5000,"Sample X2 (corrected by Standard S2)",B09,1.728,0.561667,1.166333
+2400,0.6667,"Sample X2 (corrected by Standard S2)",B09,1.853,0.539333,1.313667
+3000,0.8333,"Sample X2 (corrected by Standard S2)",B09,1.867,0.484000,1.383000
+3600,1.0000,"Sample X2 (corrected by Standard S2)",B09,1.974,0.563333,1.410667
+4200,1.1667,"Sample X2 (corrected by Standard S2)",B09,1.99,0.540333,1.449667
+4800,1.3333,"Sample X2 (corrected by Standard S2)",B09,2.026,0.524000,1.502000
+5400,1.5000,"Sample X2 (corrected by Standard S2)",B09,2.042,0.486000,1.556000
+6000,1.6667,"Sample X2 (corrected by Standard S2)",B09,2.057,0.500667,1.556333
+6600,1.8333,"Sample X2 (corrected by Standard S2)",B09,2.088,0.537000,1.551000
+7200,2.0000,"Sample X2 (corrected by Standard S2)",B09,2.106,0.483000,1.623000
+7800,2.1667,"Sample X2 (corrected by Standard S2)",B09,2.121,0.518333,1.602667
+8400,2.3333,"Sample X2 (corrected by Standard S2)",B09,2.147,0.544000,1.603000
+9000,2.5000,"Sample X2 (corrected by Standard S2)",B09,2.154,0.537667,1.616333
+9600,2.6667,"Sample X2 (corrected by Standard S2)",B09,2.168,0.525333,1.642667
+10200,2.8333,"Sample X2 (corrected by Standard S2)",B09,2.151,0.522667,1.628333
+10800,3.0000,"Sample X2 (corrected by Standard S2)",B09,2.061,0.510667,1.550333
+11400,3.1667,"Sample X2 (corrected by Standard S2)",B09,2.028,0.517667,1.510333
+12000,3.3333,"Sample X2 (corrected by Standard S2)",B09,1.918,0.521000,1.397000
+12600,3.5000,"Sample X2 (corrected by Standard S2)",B09,1.824,0.523667,1.300333
+13200,3.6667,"Sample X2 (corrected by Standard S2)",B09,1.855,0.565000,1.290000
+13800,3.8333,"Sample X2 (corrected by Standard S2)",B09,1.903,0.496667,1.406333
+14400,4.0000,"Sample X2 (corrected by Standard S2)",B09,1.869,0.544667,1.324333
+15000,4.1667,"Sample X2 (corrected by Standard S2)",B09,1.802,0.534667,1.267333
+15600,4.3333,"Sample X2 (corrected by Standard S2)",B09,1.857,0.552333,1.304667
+16200,4.5000,"Sample X2 (corrected by Standard S2)",B09,2.075,0.529333,1.545667
+16800,4.6667,"Sample X2 (corrected by Standard S2)",B09,1.858,0.554333,1.303667
+17400,4.8333,"Sample X2 (corrected by Standard S2)",B09,1.631,0.556667,1.074333
+18000,5.0000,"Sample X2 (corrected by Standard S2)",B09,1.59,0.545000,1.045000
+18600,5.1667,"Sample X2 (corrected by Standard S2)",B09,1.664,0.547000,1.117000
+19200,5.3333,"Sample X2 (corrected by Standard S2)",B09,1.726,0.495333,1.230667
+19800,5.5000,"Sample X2 (corrected by Standard S2)",B09,1.876,0.566333,1.309667
+20400,5.6667,"Sample X2 (corrected by Standard S2)",B09,1.963,0.587667,1.375333
+21000,5.8333,"Sample X2 (corrected by Standard S2)",B09,2.064,0.538000,1.526000
+21600,6.0000,"Sample X2 (corrected by Standard S2)",B09,2.106,0.497000,1.609000
+22200,6.1667,"Sample X2 (corrected by Standard S2)",B09,2.309,0.497667,1.811333
+22800,6.3333,"Sample X2 (corrected by Standard S2)",B09,2.415,0.554667,1.860333
+23400,6.5000,"Sample X2 (corrected by Standard S2)",B09,2.234,0.498333,1.735667
+24000,6.6667,"Sample X2 (corrected by Standard S2)",B09,2.377,0.546667,1.830333
+24600,6.8333,"Sample X2 (corrected by Standard S2)",B09,2.492,0.502000,1.990000
+25200,7.0000,"Sample X2 (corrected by Standard S2)",B09,2.412,0.516667,1.895333
+25800,7.1667,"Sample X2 (corrected by Standard S2)",B09,2.602,0.534333,2.067667
+26400,7.3333,"Sample X2 (corrected by Standard S2)",B09,2.638,0.491667,2.146333
+27000,7.5000,"Sample X2 (corrected by Standard S2)",B09,3.103,0.558000,2.545000
+27600,7.6667,"Sample X2 (corrected by Standard S2)",B09,3.218,0.541667,2.676333
+28200,7.8333,"Sample X2 (corrected by Standard S2)",B09,3.326,0.538333,2.787667
+28800,8.0000,"Sample X2 (corrected by Standard S2)",B09,3.477,0.606000,2.871000
+29400,8.1667,"Sample X2 (corrected by Standard S2)",B09,3.354,0.542000,2.812000
+0,0.0000,"Sample X2 (corrected by Standard S2)",C09,0.846,0.553667,0.292333
+600,0.1667,"Sample X2 (corrected by Standard S2)",C09,0.852,0.521333,0.330667
+1200,0.3333,"Sample X2 (corrected by Standard S2)",C09,0.873,0.498333,0.374667
+1800,0.5000,"Sample X2 (corrected by Standard S2)",C09,0.949,0.561667,0.387333
+2400,0.6667,"Sample X2 (corrected by Standard S2)",C09,1.101,0.539333,0.561667
+3000,0.8333,"Sample X2 (corrected by Standard S2)",C09,1.253,0.484000,0.769000
+3600,1.0000,"Sample X2 (corrected by Standard S2)",C09,1.24,0.563333,0.676667
+4200,1.1667,"Sample X2 (corrected by Standard S2)",C09,1.243,0.540333,0.702667
+4800,1.3333,"Sample X2 (corrected by Standard S2)",C09,1.274,0.524000,0.750000
+5400,1.5000,"Sample X2 (corrected by Standard S2)",C09,1.319,0.486000,0.833000
+6000,1.6667,"Sample X2 (corrected by Standard S2)",C09,1.312,0.500667,0.811333
+6600,1.8333,"Sample X2 (corrected by Standard S2)",C09,1.361,0.537000,0.824000
+7200,2.0000,"Sample X2 (corrected by Standard S2)",C09,1.422,0.483000,0.939000
+7800,2.1667,"Sample X2 (corrected by Standard S2)",C09,1.514,0.518333,0.995667
+8400,2.3333,"Sample X2 (corrected by Standard S2)",C09,1.708,0.544000,1.164000
+9000,2.5000,"Sample X2 (corrected by Standard S2)",C09,1.85,0.537667,1.312333
+9600,2.6667,"Sample X2 (corrected by Standard S2)",C09,1.909,0.525333,1.383667
+10200,2.8333,"Sample X2 (corrected by Standard S2)",C09,1.928,0.522667,1.405333
+10800,3.0000,"Sample X2 (corrected by Standard S2)",C09,1.89,0.510667,1.379333
+11400,3.1667,"Sample X2 (corrected by Standard S2)",C09,1.864,0.517667,1.346333
+12000,3.3333,"Sample X2 (corrected by Standard S2)",C09,1.862,0.521000,1.341000
+12600,3.5000,"Sample X2 (corrected by Standard S2)",C09,1.833,0.523667,1.309333
+13200,3.6667,"Sample X2 (corrected by Standard S2)",C09,1.913,0.565000,1.348000
+13800,3.8333,"Sample X2 (corrected by Standard S2)",C09,1.913,0.496667,1.416333
+14400,4.0000,"Sample X2 (corrected by Standard S2)",C09,2.003,0.544667,1.458333
+15000,4.1667,"Sample X2 (corrected by Standard S2)",C09,2.245,0.534667,1.710333
+15600,4.3333,"Sample X2 (corrected by Standard S2)",C09,2.044,0.552333,1.491667
+16200,4.5000,"Sample X2 (corrected by Standard S2)",C09,1.585,0.529333,1.055667
+16800,4.6667,"Sample X2 (corrected by Standard S2)",C09,1.521,0.554333,0.966667
+17400,4.8333,"Sample X2 (corrected by Standard S2)",C09,1.631,0.556667,1.074333
+18000,5.0000,"Sample X2 (corrected by Standard S2)",C09,1.736,0.545000,1.191000
+18600,5.1667,"Sample X2 (corrected by Standard S2)",C09,1.984,0.547000,1.437000
+19200,5.3333,"Sample X2 (corrected by Standard S2)",C09,2.102,0.495333,1.606667
+19800,5.5000,"Sample X2 (corrected by Standard S2)",C09,2.232,0.566333,1.665667
+20400,5.6667,"Sample X2 (corrected by Standard S2)",C09,2.314,0.587667,1.726333
+21000,5.8333,"Sample X2 (corrected by Standard S2)",C09,2.552,0.538000,2.014000
+21600,6.0000,"Sample X2 (corrected by Standard S2)",C09,2.66,0.497000,2.163000
+22200,6.1667,"Sample X2 (corrected by Standard S2)",C09,2.897,0.497667,2.399333
+22800,6.3333,"Sample X2 (corrected by Standard S2)",C09,2.813,0.554667,2.258333
+23400,6.5000,"Sample X2 (corrected by Standard S2)",C09,2.818,0.498333,2.319667
+24000,6.6667,"Sample X2 (corrected by Standard S2)",C09,2.918,0.546667,2.371333
+24600,6.8333,"Sample X2 (corrected by Standard S2)",C09,3.044,0.502000,2.542000
+25200,7.0000,"Sample X2 (corrected by Standard S2)",C09,3.297,0.516667,2.780333
+25800,7.1667,"Sample X2 (corrected by Standard S2)",C09,3.466,0.534333,2.931667
+26400,7.3333,"Sample X2 (corrected by Standard S2)",C09,3.53,0.491667,3.038333
+27000,7.5000,"Sample X2 (corrected by Standard S2)",C09,3.58,0.558000,3.022000
+27600,7.6667,"Sample X2 (corrected by Standard S2)",C09,3.683,0.541667,3.141333
+28200,7.8333,"Sample X2 (corrected by Standard S2)",C09,3.822,0.538333,3.283667
+28800,8.0000,"Sample X2 (corrected by Standard S2)",C09,4.053,0.606000,3.447000
+29400,8.1667,"Sample X2 (corrected by Standard S2)",C09,4.278,0.542000,3.736000
+0,0.0000,"Sample X2 (corrected by Standard S2)",D09,1.917,0.553667,1.363333
+600,0.1667,"Sample X2 (corrected by Standard S2)",D09,2.333,0.521333,1.811667
+1200,0.3333,"Sample X2 (corrected by Standard S2)",D09,2.355,0.498333,1.856667
+1800,0.5000,"Sample X2 (corrected by Standard S2)",D09,2.28,0.561667,1.718333
+2400,0.6667,"Sample X2 (corrected by Standard S2)",D09,2.355,0.539333,1.815667
+3000,0.8333,"Sample X2 (corrected by Standard S2)",D09,2.437,0.484000,1.953000
+3600,1.0000,"Sample X2 (corrected by Standard S2)",D09,2.399,0.563333,1.835667
+4200,1.1667,"Sample X2 (corrected by Standard S2)",D09,2.35,0.540333,1.809667
+4800,1.3333,"Sample X2 (corrected by Standard S2)",D09,2.324,0.524000,1.800000
+5400,1.5000,"Sample X2 (corrected by Standard S2)",D09,2.281,0.486000,1.795000
+6000,1.6667,"Sample X2 (corrected by Standard S2)",D09,2.376,0.500667,1.875333
+6600,1.8333,"Sample X2 (corrected by Standard S2)",D09,2.417,0.537000,1.880000
+7200,2.0000,"Sample X2 (corrected by Standard S2)",D09,2.435,0.483000,1.952000
+7800,2.1667,"Sample X2 (corrected by Standard S2)",D09,2.476,0.518333,1.957667
+8400,2.3333,"Sample X2 (corrected by Standard S2)",D09,2.558,0.544000,2.014000
+9000,2.5000,"Sample X2 (corrected by Standard S2)",D09,2.577,0.537667,2.039333
+9600,2.6667,"Sample X2 (corrected by Standard S2)",D09,2.528,0.525333,2.002667
+10200,2.8333,"Sample X2 (corrected by Standard S2)",D09,2.469,0.522667,1.946333
+10800,3.0000,"Sample X2 (corrected by Standard S2)",D09,2.378,0.510667,1.867333
+11400,3.1667,"Sample X2 (corrected by Standard S2)",D09,2.366,0.517667,1.848333
+12000,3.3333,"Sample X2 (corrected by Standard S2)",D09,2.239,0.521000,1.718000
+12600,3.5000,"Sample X2 (corrected by Standard S2)",D09,2.151,0.523667,1.627333
+13200,3.6667,"Sample X2 (corrected by Standard S2)",D09,2.086,0.565000,1.521000
+13800,3.8333,"Sample X2 (corrected by Standard S2)",D09,2.029,0.496667,1.532333
+14400,4.0000,"Sample X2 (corrected by Standard S2)",D09,1.983,0.544667,1.438333
+15000,4.1667,"Sample X2 (corrected by Standard S2)",D09,1.876,0.534667,1.341333
+15600,4.3333,"Sample X2 (corrected by Standard S2)",D09,1.834,0.552333,1.281667
+16200,4.5000,"Sample X2 (corrected by Standard S2)",D09,1.819,0.529333,1.289667
+16800,4.6667,"Sample X2 (corrected by Standard S2)",D09,2.065,0.554333,1.510667
+17400,4.8333,"Sample X2 (corrected by Standard S2)",D09,2.448,0.556667,1.891333
+18000,5.0000,"Sample X2 (corrected by Standard S2)",D09,2.571,0.545000,2.026000
+18600,5.1667,"Sample X2 (corrected by Standard S2)",D09,2.752,0.547000,2.205000
+19200,5.3333,"Sample X2 (corrected by Standard S2)",D09,3.097,0.495333,2.601667
+19800,5.5000,"Sample X2 (corrected by Standard S2)",D09,3.325,0.566333,2.758667
+20400,5.6667,"Sample X2 (corrected by Standard S2)",D09,3.63,0.587667,3.042333
+21000,5.8333,"Sample X2 (corrected by Standard S2)",D09,3.71,0.538000,3.172000
+21600,6.0000,"Sample X2 (corrected by Standard S2)",D09,3.763,0.497000,3.266000
+22200,6.1667,"Sample X2 (corrected by Standard S2)",D09,3.793,0.497667,3.295333
+22800,6.3333,"Sample X2 (corrected by Standard S2)",D09,3.836,0.554667,3.281333
+23400,6.5000,"Sample X2 (corrected by Standard S2)",D09,3.816,0.498333,3.317667
+24000,6.6667,"Sample X2 (corrected by Standard S2)",D09,3.9,0.546667,3.353333
+24600,6.8333,"Sample X2 (corrected by Standard S2)",D09,3.973,0.502000,3.471000
+25200,7.0000,"Sample X2 (corrected by Standard S2)",D09,3.694,0.516667,3.177333
+25800,7.1667,"Sample X2 (corrected by Standard S2)",D09,4.026,0.534333,3.491667
+26400,7.3333,"Sample X2 (corrected by Standard S2)",D09,4.089,0.491667,3.597333
+27000,7.5000,"Sample X2 (corrected by Standard S2)",D09,3.823,0.558000,3.265000
+27600,7.6667,"Sample X2 (corrected by Standard S2)",D09,3.462,0.541667,2.920333
+28200,7.8333,"Sample X2 (corrected by Standard S2)",D09,3.576,0.538333,3.037667
+28800,8.0000,"Sample X2 (corrected by Standard S2)",D09,3.959,0.606000,3.353000
+29400,8.1667,"Sample X2 (corrected by Standard S2)",D09,4.008,0.542000,3.466000
+0,0.0000,"Sample X4 (uncorrected)",E02,0.305,0.000000,0.305000
+600,0.1667,"Sample X4 (uncorrected)",E02,0.304,0.000000,0.304000
+1200,0.3333,"Sample X4 (uncorrected)",E02,0.302,0.000000,0.302000
+1800,0.5000,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+2400,0.6667,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+3000,0.8333,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+3600,1.0000,"Sample X4 (uncorrected)",E02,0.304,0.000000,0.304000
+4200,1.1667,"Sample X4 (uncorrected)",E02,0.305,0.000000,0.305000
+4800,1.3333,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+5400,1.5000,"Sample X4 (uncorrected)",E02,0.305,0.000000,0.305000
+6000,1.6667,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+6600,1.8333,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+7200,2.0000,"Sample X4 (uncorrected)",E02,0.303,0.000000,0.303000
+7800,2.1667,"Sample X4 (uncorrected)",E02,0.31,0.000000,0.310000
+8400,2.3333,"Sample X4 (uncorrected)",E02,0.308,0.000000,0.308000
+9000,2.5000,"Sample X4 (uncorrected)",E02,0.308,0.000000,0.308000
+9600,2.6667,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+10200,2.8333,"Sample X4 (uncorrected)",E02,0.305,0.000000,0.305000
+10800,3.0000,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+11400,3.1667,"Sample X4 (uncorrected)",E02,0.308,0.000000,0.308000
+12000,3.3333,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+12600,3.5000,"Sample X4 (uncorrected)",E02,0.309,0.000000,0.309000
+13200,3.6667,"Sample X4 (uncorrected)",E02,0.309,0.000000,0.309000
+13800,3.8333,"Sample X4 (uncorrected)",E02,0.309,0.000000,0.309000
+14400,4.0000,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+15000,4.1667,"Sample X4 (uncorrected)",E02,0.305,0.000000,0.305000
+15600,4.3333,"Sample X4 (uncorrected)",E02,0.308,0.000000,0.308000
+16200,4.5000,"Sample X4 (uncorrected)",E02,0.304,0.000000,0.304000
+16800,4.6667,"Sample X4 (uncorrected)",E02,0.305,0.000000,0.305000
+17400,4.8333,"Sample X4 (uncorrected)",E02,0.303,0.000000,0.303000
+18000,5.0000,"Sample X4 (uncorrected)",E02,0.309,0.000000,0.309000
+18600,5.1667,"Sample X4 (uncorrected)",E02,0.309,0.000000,0.309000
+19200,5.3333,"Sample X4 (uncorrected)",E02,0.304,0.000000,0.304000
+19800,5.5000,"Sample X4 (uncorrected)",E02,0.31,0.000000,0.310000
+20400,5.6667,"Sample X4 (uncorrected)",E02,0.305,0.000000,0.305000
+21000,5.8333,"Sample X4 (uncorrected)",E02,0.305,0.000000,0.305000
+21600,6.0000,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+22200,6.1667,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+22800,6.3333,"Sample X4 (uncorrected)",E02,0.303,0.000000,0.303000
+23400,6.5000,"Sample X4 (uncorrected)",E02,0.308,0.000000,0.308000
+24000,6.6667,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+24600,6.8333,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+25200,7.0000,"Sample X4 (uncorrected)",E02,0.31,0.000000,0.310000
+25800,7.1667,"Sample X4 (uncorrected)",E02,0.311,0.000000,0.311000
+26400,7.3333,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+27000,7.5000,"Sample X4 (uncorrected)",E02,0.307,0.000000,0.307000
+27600,7.6667,"Sample X4 (uncorrected)",E02,0.31,0.000000,0.310000
+28200,7.8333,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+28800,8.0000,"Sample X4 (uncorrected)",E02,0.306,0.000000,0.306000
+29400,8.1667,"Sample X4 (uncorrected)",E02,0.304,0.000000,0.304000
+0,0.0000,"Sample X4 (uncorrected)",F02,0.291,0.000000,0.291000
+600,0.1667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+1200,0.3333,"Sample X4 (uncorrected)",F02,0.286,0.000000,0.286000
+1800,0.5000,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+2400,0.6667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+3000,0.8333,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+3600,1.0000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+4200,1.1667,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+4800,1.3333,"Sample X4 (uncorrected)",F02,0.286,0.000000,0.286000
+5400,1.5000,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+6000,1.6667,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+6600,1.8333,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+7200,2.0000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+7800,2.1667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+8400,2.3333,"Sample X4 (uncorrected)",F02,0.289,0.000000,0.289000
+9000,2.5000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+9600,2.6667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+10200,2.8333,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+10800,3.0000,"Sample X4 (uncorrected)",F02,0.289,0.000000,0.289000
+11400,3.1667,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+12000,3.3333,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+12600,3.5000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+13200,3.6667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+13800,3.8333,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+14400,4.0000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+15000,4.1667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+15600,4.3333,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+16200,4.5000,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+16800,4.6667,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+17400,4.8333,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+18000,5.0000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+18600,5.1667,"Sample X4 (uncorrected)",F02,0.289,0.000000,0.289000
+19200,5.3333,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+19800,5.5000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+20400,5.6667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+21000,5.8333,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+21600,6.0000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+22200,6.1667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+22800,6.3333,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+23400,6.5000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+24000,6.6667,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+24600,6.8333,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+25200,7.0000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+25800,7.1667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+26400,7.3333,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+27000,7.5000,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+27600,7.6667,"Sample X4 (uncorrected)",F02,0.289,0.000000,0.289000
+28200,7.8333,"Sample X4 (uncorrected)",F02,0.287,0.000000,0.287000
+28800,8.0000,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+29400,8.1667,"Sample X4 (uncorrected)",F02,0.288,0.000000,0.288000
+0,0.0000,"Sample X4 (uncorrected)",G02,0.28,0.000000,0.280000
+600,0.1667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+1200,0.3333,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+1800,0.5000,"Sample X4 (uncorrected)",G02,0.278,0.000000,0.278000
+2400,0.6667,"Sample X4 (uncorrected)",G02,0.278,0.000000,0.278000
+3000,0.8333,"Sample X4 (uncorrected)",G02,0.278,0.000000,0.278000
+3600,1.0000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+4200,1.1667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+4800,1.3333,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+5400,1.5000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+6000,1.6667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+6600,1.8333,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+7200,2.0000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+7800,2.1667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+8400,2.3333,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+9000,2.5000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+9600,2.6667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+10200,2.8333,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+10800,3.0000,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+11400,3.1667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+12000,3.3333,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+12600,3.5000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+13200,3.6667,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+13800,3.8333,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+14400,4.0000,"Sample X4 (uncorrected)",G02,0.275,0.000000,0.275000
+15000,4.1667,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+15600,4.3333,"Sample X4 (uncorrected)",G02,0.275,0.000000,0.275000
+16200,4.5000,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+16800,4.6667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+17400,4.8333,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+18000,5.0000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+18600,5.1667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+19200,5.3333,"Sample X4 (uncorrected)",G02,0.275,0.000000,0.275000
+19800,5.5000,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+20400,5.6667,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+21000,5.8333,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+21600,6.0000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+22200,6.1667,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+22800,6.3333,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+23400,6.5000,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+24000,6.6667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+24600,6.8333,"Sample X4 (uncorrected)",G02,0.275,0.000000,0.275000
+25200,7.0000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+25800,7.1667,"Sample X4 (uncorrected)",G02,0.278,0.000000,0.278000
+26400,7.3333,"Sample X4 (uncorrected)",G02,0.275,0.000000,0.275000
+27000,7.5000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+27600,7.6667,"Sample X4 (uncorrected)",G02,0.277,0.000000,0.277000
+28200,7.8333,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+28800,8.0000,"Sample X4 (uncorrected)",G02,0.276,0.000000,0.276000
+29400,8.1667,"Sample X4 (uncorrected)",G02,0.275,0.000000,0.275000
