@@ -84,8 +84,70 @@ def load_observations(path: Path, value_column: str):
     with path.open(encoding="utf-8-sig") as csv_file:
         first_line = csv_file.readline()
     if "time_hours" in first_line and "condition" in first_line:
-        return _read_tidy_csv(path, value_column)
+        observations = _read_tidy_csv(path, value_column)
+        if value_column == "corrected_od600" and any(
+            "positive control" in condition.casefold()
+            for condition, _, _, _ in observations
+        ):
+            raw_stem = path.stem.removesuffix("_corrected")
+            raw_path = path.with_name(f"{raw_stem}.CSV")
+            if not raw_path.is_file():
+                raise ValueError(
+                    "Could not find the raw instrument CSV needed to correct "
+                    f"the positive control: {raw_path}"
+                )
+            observations = _correct_positive_control_with_blanks(
+                observations, _read_instrument_csv(raw_path)
+            )
+        return observations
     return _read_instrument_csv(path)
+
+
+def _correct_positive_control_with_blanks(observations, raw_observations):
+    blank_values = defaultdict(list)
+    positive_values = {}
+    for condition, well, time_hours, value in raw_observations:
+        time_seconds = round(time_hours * 3600)
+        if "blank" in condition.casefold():
+            blank_values[time_seconds].append(value)
+        elif "positive control" in condition.casefold():
+            positive_values[(well, time_seconds)] = value
+
+    blank_means = {
+        time_seconds: statistics.mean(values)
+        for time_seconds, values in blank_values.items()
+    }
+    if not blank_means:
+        raise ValueError("No blank samples found in the raw instrument CSV")
+
+    corrected = []
+    for condition, well, time_hours, value in observations:
+        if "positive control" not in condition.casefold():
+            corrected.append((condition, well, time_hours, value))
+            continue
+
+        time_seconds = round(time_hours * 3600)
+        key = (well, time_seconds)
+        if key not in positive_values or time_seconds not in blank_means:
+            raise ValueError(
+                "Could not match positive-control and blank readings at "
+                f"{time_seconds} seconds for well {well}"
+            )
+        condition = re.sub(
+            r"\s*\(corrected by[^)]*\)",
+            " (corrected by Blank mean)",
+            condition,
+            flags=re.IGNORECASE,
+        )
+        corrected.append(
+            (
+                condition,
+                well,
+                time_hours,
+                positive_values[key] - blank_means[time_seconds],
+            )
+        )
+    return corrected
 
 
 def plot_growth_curves(observations, output_path: Path, source_name: str):
