@@ -40,3 +40,7 @@ The inventory below covers project files and generated Python bytecode. Reposito
 - `20261103_3HAE-annealed_notsure5htb/` — PDI and diameter-versus-PDI plots for the matching `.exp` file.
 - Additional analysis notebooks save individual plots in a subfolder named for their dataset or comparison.
 - `dls_pdi_summary.csv` — Per-file and per-measurement acquisition counts, mean accepted-fit PDI, and median accepted-fit diameter, written by `analyze_dls.py` alongside the plots.
+
+
+
+plate reader data from fluostar omegs

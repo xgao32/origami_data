@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot plate-reader growth curves from raw or corrected CSV exports."""
+"""Plot plate-reader growth curves from CSV exports or folders containing one export."""
 
 import argparse
 import csv
@@ -12,8 +12,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 
-DEFAULT_INPUT = Path(__file__).with_name("clariostar_ecoli_growth_curve_corrected.csv")
 EXCLUDED_SAMPLES = re.compile(r"\b[XS]4\b", re.IGNORECASE)
+PLOTTED_CONDITIONS = {"1x PBS", "LB", "DMEM", "DMEM with HEPES"}
 
 
 def _is_excluded(label: str) -> bool:
@@ -31,6 +31,10 @@ def _legend_label(condition: str) -> str:
     if re.search(r"\bsample\s+(?:x2|s2)\b", normalized):
         return "DMEM with HEPES"
     return condition
+
+
+def _is_plotted_condition(condition: str) -> bool:
+    return _legend_label(condition) in PLOTTED_CONDITIONS
 
 
 def _read_tidy_csv(path: Path, value_column: str):
@@ -63,15 +67,30 @@ def _read_instrument_csv(path: Path):
     if header_index is None or header_index + 1 >= len(rows):
         raise ValueError("Could not find the raw instrument CSV's Well/Time header")
 
+    measurement_header = (
+        rows[header_index][2].strip() if len(rows[header_index]) > 2 else ""
+    )
+    measurement_count = 0
+    for column_header in rows[header_index][2:]:
+        if column_header.strip() != measurement_header:
+            break
+        measurement_count += 1
+
     time_row = rows[header_index + 1]
-    time_seconds = [float(value) for value in time_row[2:] if value.strip()]
+    time_seconds = [
+        float(value)
+        for value in time_row[2 : 2 + measurement_count]
+        if value.strip()
+    ]
     for row in rows[header_index + 2 :]:
         if len(row) < 3 or not row[0].strip() or not row[1].strip():
             continue
         well, condition = row[0].strip(), row[1].strip()
         if _is_excluded(condition):
             continue
-        for time_s, raw_value in zip(time_seconds, row[2:]):
+        for time_s, raw_value in zip(
+            time_seconds, row[2 : 2 + measurement_count]
+        ):
             if not raw_value.strip():
                 continue
             value = float(raw_value.replace(",", "."))
@@ -80,85 +99,110 @@ def _read_instrument_csv(path: Path):
     return observations
 
 
+def _read_instrument_metadata(path: Path):
+    metadata = {}
+    with path.open(newline="", encoding="utf-8-sig") as csv_file:
+        rows = csv.reader(csv_file, delimiter=";")
+        for _ in range(2):
+            for field in next(rows, []):
+                if ":" not in field:
+                    continue
+                label, value = field.split(":", 1)
+                normalized_label = label.strip().casefold()
+                if normalized_label in {"test name", "date"}:
+                    metadata[normalized_label] = value.strip()
+    return metadata
+
+
 def load_observations(path: Path, value_column: str):
     with path.open(encoding="utf-8-sig") as csv_file:
         first_line = csv_file.readline()
     if "time_hours" in first_line and "condition" in first_line:
         observations = _read_tidy_csv(path, value_column)
-        if value_column == "corrected_od600" and any(
-            "positive control" in condition.casefold()
-            for condition, _, _, _ in observations
-        ):
-            raw_stem = path.stem.removesuffix("_corrected")
-            raw_path = path.with_name(f"{raw_stem}.CSV")
-            if not raw_path.is_file():
-                raise ValueError(
-                    "Could not find the raw instrument CSV needed to correct "
-                    f"the positive control: {raw_path}"
-                )
-            observations = _correct_positive_control_with_blanks(
-                observations, _read_instrument_csv(raw_path)
-            )
-        return observations
-    return _read_instrument_csv(path)
+    else:
+        observations = _read_instrument_csv(path)
+    return _correct_by_standard_means(observations)
 
 
-def _correct_positive_control_with_blanks(observations, raw_observations):
-    blank_values = defaultdict(list)
-    positive_values = {}
-    for condition, well, time_hours, value in raw_observations:
-        time_seconds = round(time_hours * 3600)
-        if "blank" in condition.casefold():
-            blank_values[time_seconds].append(value)
-        elif "positive control" in condition.casefold():
-            positive_values[(well, time_seconds)] = value
+def _correction_standard(condition: str):
+    normalized = condition.casefold()
+    if re.search(r"\bstandard\s+s[123]\b", normalized):
+        return None
+    if "positive control" in normalized:
+        return "S1"
+    if normalized.strip() == "dmem" or re.search(
+        r"\bsample\s+(?:x1|s1)\b", normalized
+    ):
+        return "S2"
+    if normalized.strip() == "dmem with hepes" or re.search(
+        r"\bsample\s+(?:x2|s2)\b", normalized
+    ):
+        return "S3"
+    return None
 
-    blank_means = {
-        time_seconds: statistics.mean(values)
-        for time_seconds, values in blank_values.items()
+
+def _correct_by_standard_means(observations):
+    standard_values = defaultdict(lambda: defaultdict(list))
+    for condition, _, time_hours, value in observations:
+        standard = re.search(r"\bstandard\s+s([123])\b", condition, re.IGNORECASE)
+        if standard:
+            time_seconds = round(time_hours * 3600)
+            standard_values[f"S{standard.group(1)}"][time_seconds].append(value)
+
+    standard_means = {
+        standard: {
+            time_seconds: statistics.mean(values)
+            for time_seconds, values in time_values.items()
+        }
+        for standard, time_values in standard_values.items()
     }
-    if not blank_means:
-        raise ValueError("No blank samples found in the raw instrument CSV")
 
     corrected = []
     for condition, well, time_hours, value in observations:
-        if "positive control" not in condition.casefold():
+        standard = _correction_standard(condition)
+        if standard is None:
             corrected.append((condition, well, time_hours, value))
             continue
 
         time_seconds = round(time_hours * 3600)
-        key = (well, time_seconds)
-        if key not in positive_values or time_seconds not in blank_means:
+        if time_seconds not in standard_means.get(standard, {}):
             raise ValueError(
-                "Could not match positive-control and blank readings at "
-                f"{time_seconds} seconds for well {well}"
+                f"Missing Standard {standard} reading at {time_seconds} seconds "
+                f"for {condition!r}, well {well}"
             )
         condition = re.sub(
             r"\s*\(corrected by[^)]*\)",
-            " (corrected by Blank mean)",
+            "",
             condition,
             flags=re.IGNORECASE,
-        )
+        ).strip()
         corrected.append(
             (
-                condition,
+                f"{condition} (corrected by Standard {standard})",
                 well,
                 time_hours,
-                positive_values[key] - blank_means[time_seconds],
+                value - standard_means[standard][time_seconds],
             )
         )
     return corrected
 
 
-def plot_growth_curves(observations, output_path: Path, source_name: str):
+def plot_growth_curves(
+    observations, output_path: Path, source_name: str, title_details: str = ""
+):
+    plot_observations = [
+        observation
+        for observation in observations
+        if _is_plotted_condition(observation[0])
+    ]
     grouped = defaultdict(lambda: defaultdict(list))
     well_names = defaultdict(set)
-    for condition, well, time_hours, value in observations:
+    for condition, well, time_hours, value in plot_observations:
         grouped[condition][time_hours].append(value)
         well_names[condition].add(well)
 
     if not grouped:
-        raise ValueError("No plot data found after excluding S4 and X4")
+        raise ValueError("No plot data found for PBS, LB, DMEM, or DMEM with HEPES")
 
     figure, axis = plt.subplots(figsize=(13, 8), layout="constrained")
     colors = plt.get_cmap("tab10")
@@ -181,7 +225,7 @@ def plot_growth_curves(observations, output_path: Path, source_name: str):
         for well in wells:
             well_points = [
                 (time, value)
-                for condition_name, well_name, time, value in observations
+                for condition_name, well_name, time, value in plot_observations
                 if condition_name == condition and well_name == well
             ]
             axis.scatter(
@@ -215,7 +259,10 @@ def plot_growth_curves(observations, output_path: Path, source_name: str):
             zorder=1,
         )
 
-    figure.suptitle("E. coli growth curves", fontsize=20)
+    title = "E. coli growth curves"
+    if title_details:
+        title = f"{title} - {title_details}"
+    figure.suptitle(title, fontsize=20)
     axis.set_title(source_name.replace("_", " "), fontsize=12, pad=10)
     axis.set_xlabel("Time (hours)", fontsize=16)
     axis.set_ylabel("OD600", fontsize=16)
@@ -233,10 +280,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "input",
-        nargs="?",
         type=Path,
-        default=DEFAULT_INPUT,
-        help="raw instrument CSV or tidy corrected CSV",
+        help="folder with one CSV, raw instrument CSV, or tidy corrected CSV",
     )
     parser.add_argument(
         "-o",
@@ -251,12 +296,31 @@ def main():
         help="measurement column for tidy corrected CSV input",
     )
     args = parser.parse_args()
-    if not args.input.is_file():
-        parser.error(f"input CSV does not exist: {args.input}")
+    input_path = args.input
+    if input_path.is_dir():
+        csv_files = sorted(
+            path
+            for path in input_path.iterdir()
+            if path.is_file() and path.suffix.casefold() == ".csv"
+        )
+        if len(csv_files) != 1:
+            parser.error(
+                f"expected exactly one CSV in input folder {input_path}, "
+                f"found {len(csv_files)}"
+            )
+        input_path = csv_files[0]
+    elif not input_path.is_file():
+        parser.error(f"input CSV or folder does not exist: {input_path}")
 
-    output_path = args.output or args.input.with_name(f"{args.input.stem}_plot.png")
-    observations = load_observations(args.input, args.value_column)
-    plot_growth_curves(observations, output_path, args.input.stem)
+    output_path = args.output or input_path.with_name(f"{input_path.stem}_plot.png")
+    observations = load_observations(input_path, args.value_column)
+    metadata = _read_instrument_metadata(input_path)
+    title_details = " - ".join(
+        metadata[key] for key in ("test name", "date") if metadata.get(key)
+    )
+    plot_growth_curves(
+        observations, output_path, input_path.stem, title_details
+    )
     print(f"Saved plot to {output_path}")
 
 
