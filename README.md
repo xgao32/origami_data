@@ -1,8 +1,8 @@
 # `origami_data`
 
-This repository contains dynamic light scattering (DLS) instrument exports, analysis code and notebooks, acquisition-level result tables, and plots. The `.exp` files are instrument exports; the CSV and PNG outputs are analysis.
+This repository contains dynamic light scattering (DLS) instrument exports and analysis, NUPACK RNA simulations, and plate-reader growth-curve data and analysis.
 
-The inventory below covers project files and generated Python bytecode. Repository internals under `.git/` are omitted.
+The inventory below covers the project data, scripts, notebooks, and generated results. Temporary files, Python bytecode caches, and repository internals under `.git/` are omitted.
 
 ## `DLS/`
 
@@ -41,6 +41,28 @@ The inventory below covers project files and generated Python bytecode. Reposito
 - Additional analysis notebooks save individual plots in a subfolder named for their dataset or comparison.
 - `dls_pdi_summary.csv` — Per-file and per-measurement acquisition counts, mean accepted-fit PDI, and median accepted-fit diameter, written by `analyze_dls.py` alongside the plots.
 
+## `nupack_simulation/`
 
+- `rna_melt.py` — NUPACK-based RNA single-strand melting analysis across a temperature range and selected salt conditions; writes CSV results and plots.
+- `rna_melting_results.csv` and `rna_melting_curve.png` — Single-strand pairing fractions and melting-curve plot.
+- `rna_homodimer_gibbs_energy.png` and `rna_homodimer_melting_curve.png` — Homodimer simulation plots.
 
-plate reader data from fluostar omegs
+### `nupack_simulation/salt_condition_results/`
+
+- `rna_melting_results.csv` and `rna_melting_curve.png` — Melting results and plot for the salt-condition analysis.
+- `rna_additional_conditions_results.csv` and `rna_additional_conditions_single_strand_melting.png` — Results and plot comparing the additional modeled salt conditions.
+
+## `plate_reader/`
+
+- `plot_plate_reader.py` — Reads raw instrument exports or tidy corrected CSV data, applies standard-based correction where applicable, and plots *E. coli* growth curves.
+
+### `plate_reader/20261130/`
+
+- `clariostar_ecoli_growth_curve.CSV` — Raw Clariostar plate-reader export for the *E. coli* growth-curve experiment.
+- `clariostar_ecoli_growth_curve_corrected.csv` — Tidy corrected measurements.
+- `clariostar_ecoli_growth_curve_corrected_plot.png` and `growth_curve_standard_corrected.png` — Growth-curve plots.
+
+### `plate_reader/20261202/`
+
+- `TRno652.CSV` — Raw plate-reader export for the TRno652 experiment.
+- `TRno652_plot.png` — Plot generated from the export.
