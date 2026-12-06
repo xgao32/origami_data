@@ -41,6 +41,155 @@ The inventory below covers the project data, scripts, notebooks, and generated r
 - Additional analysis notebooks save individual plots in a subfolder named for their dataset or comparison.
 - `dls_pdi_summary.csv` — Per-file and per-measurement acquisition counts, mean accepted-fit PDI, and median accepted-fit diameter, written by `analyze_dls.py` alongside the plots.
 
+### How the DLS analysis works
+
+The DLS workflow is designed to keep every instrument acquisition separate until a quality decision has been made. It does not pool acquisitions before fitting and does not replace a failed fit with a value from another acquisition.
+
+#### 1. Read and validate the instrument export
+
+`DLS/dls_walkthrough.py` is the shared parser and analysis implementation used by the walkthrough notebooks. `DLS/analyze_dls.py` provides the corresponding command-line workflow. Both are intended for Dynamics `.exp` exports.
+
+The parser:
+
+- Finds the delay-time vector and laser wavelength.
+- Finds each `[Measurement ...]` block and records the instrument's block name.
+- Finds every acquisition and its `c1` intensity-correlation curve.
+- Reads acquisition elapsed time and recorded temperature.
+- Keeps measurement blocks and acquisitions separate.
+- Raises an error if required metadata or a `c1` curve is missing. Acquisitions are not silently dropped while loading.
+
+The notebook or script then reports the number of acquisitions, curve length, elapsed-time span, and temperature range for each measurement block. A missing value or duplicate overview row is highlighted rather than silently corrected.
+
+#### 2. Plot the exported curves
+
+For each measurement block, the workflow plots all individual exported `c1` curves and overlays the pointwise median curve. A second plot compares median curves across blocks. A third plot colors every curve by elapsed acquisition time so drift, sudden changes, and unstable acquisitions can be inspected visually.
+
+Legends and titles are formatted as **temperature, design, and annealing state**, for example `25 °C, 5HTB, unannealed` or `37 °C, 3HAE, annealed`. Underscores and instrument-name typos are not displayed as plot labels.
+
+These plots are diagnostic: a curve may look unusual and still pass the later numerical gates, or it may look plausible and still be rejected.
+
+#### 3. Normalize and prepare one acquisition
+
+Each acquisition is processed independently. For one correlation curve \(c_1(\tau)\):
+
+1. The baseline \(b\) is the median of the final 30 correlation points.
+2. The amplitude \(A\) is the median of the first 10 correlation points minus the baseline.
+3. The normalized field-correlation estimate is
+   \[
+   g_1(\tau)=\sqrt{\max\left(\frac{c_1(\tau)-b}{A},10^{-8}\right)}
+   \]
+   which is the square-root Siegert approximation used by this implementation.
+4. The estimate is smoothed with a five-point moving window.
+5. The fit window begins at the first smoothed value below 0.8 and ends at the first later value below 0.2.
+
+Lag time is scaled by the median lag time in the fit window before fitting, reducing numerical sensitivity to the units and magnitude of the lag values.
+
+#### 4. Fit the cumulants model
+
+Within the selected window, the code fits
+
+\[
+\ln(g_1(\tau_i)) = q(\tau_i/s)^2 + l(\tau_i/s) + c
+\]
+
+where \(s\) is the median lag time in the window. The coefficients give:
+
+\[
+\Gamma=-\frac{l}{s}
+\]
+
+and
+
+\[
+\mathrm{PDI}=\frac{2q}{l^2}.
+\]
+
+\(\Gamma\) is the decay rate, and PDI is the second-cumulants polydispersity estimate. In the present implementation, the default minimum fit \(R^2\) is 0.80.
+
+#### 5. Reject or accept an acquisition
+
+An acquisition is rejected if any of the following conditions occurs:
+
+| Rejection reason | Rule |
+|---|---|
+| Too few correlation points | Curve and lag-time arrays must contain at least 30 paired points and have equal lengths. |
+| Non-positive correlation amplitude | \(\operatorname{median}(c_1[:10])-b\) must be finite and greater than zero. |
+| Decay does not span fit window | The smoothed curve must cross below 0.8 and subsequently below 0.2. |
+| Too few points in fit window | The fit window must contain at least eight points. |
+| Non-positive delay time | Every lag time selected for fitting must be greater than zero. |
+| No variation in fit window | The logged fit values must have nonzero variation. |
+| Non-positive decay rate | \(\Gamma\) must be finite and greater than zero. |
+| Non-finite PDI | PDI must be a finite number. |
+| PDI outside 0-1 fit range | PDI must satisfy \(0 \leq \mathrm{PDI} \leq 1\). |
+| Fit \(R^2\) below threshold | Finite fit \(R^2\) must be at least 0.80 by default. |
+
+A fit is accepted only when every required condition passes. The PDI and \(R^2\) gates are checked after the decay-rate and PDI calculations. The per-acquisition table retains the PDI, fit \(R^2\), decay rate, rejection reason, and acceptance flag for every acquisition.
+
+A rejection is not silently converted to a non-fit. If a fit produces a positive decay rate and a calculable radius but fails the PDI or \(R^2\) gate, that radius remains visible for diagnosis and is plotted as a rejected-fit cross, but it is not included in accepted sample summaries.
+
+#### 6. Calculate hydrodynamic size
+
+For accepted and otherwise calculable positive-decay-rate fits, the code converts \(\Gamma\) to the diffusion coefficient:
+
+\[
+q=\frac{4\pi n}{\lambda}\sin(\theta/2)
+\]
+
+\[
+D=\frac{\Gamma}{q^2}.
+\]
+
+It then applies Stokes-Einstein:
+
+\[
+R_h=\frac{k_BT}{6\pi\eta D}.
+\]
+
+The current implementation assumes:
+
+- 90-degree scattering by default.
+- Refractive index 1.333.
+- Water-like dynamic viscosity interpolated between 25 °C and 37 °C reference values:
+  - 25 °C: 0.890 mPa·s
+  - 37 °C: 0.691 mPa·s
+- The absolute temperature \(T\) is the acquisition's recorded temperature plus 273.15 K.
+- The laser wavelength is read from the `.exp` metadata.
+- The hydrodynamic diameter is \(2R_h\).
+
+These are model-based estimates from exported correlation curves, not instrument-reported sizes.
+
+#### 7. Summarize accepted acquisitions
+
+For each measurement block, the summary reports:
+
+- Total acquisitions.
+- Accepted-fit count.
+- Rejected-fit count.
+- Mean recorded acquisition temperature.
+- Median accepted-fit hydrodynamic radius.
+- Median accepted-fit hydrodynamic diameter.
+- Counts for every rejection reason.
+- Whether each rejection still had a calculable radius.
+
+The accepted medians use only rows with `fit_accepted = True` and finite, positive hydrodynamic radius values. A block with no accepted fits has no accepted median and is reported as `NaN` rather than replaced with a value.
+
+The PDI plot uses accepted fits only and shows the median accepted PDI as a dotted line. The hydrodynamic-radius plot shows accepted fits as circles and excluded but calculable fits as crosses. An acquisition with no calculable positive decay rate has no radius point.
+
+#### 8. Export the analysis data
+
+The notebooks and scripts preserve the complete acquisition table. Exported CSV files include recorded temperature, elapsed time, PDI, fit \(R^2\), decay rate, hydrodynamic radius and diameter, acceptance status, rejection reason, source file, wavelength, fit threshold, scattering angle, refractive index, viscosity, and source-file metadata.
+
+Typical dataset-specific plot folders are under `DLS/plots/`, and dataset-specific CSV exports are under `DLS/data/`.
+
+#### Interpretation limitations
+
+- A positive fit or visually smooth curve does not prove that the sample contains only one particle population.
+- Results at different temperatures should not be compared as if viscosity and molecular behavior were unchanged.
+- The 30-point baseline, 10-point amplitude, 0.8/0.2 thresholds, quadratic cumulants fit, 0.80 \(R^2\) threshold, and PDI range are workflow assumptions, not instrument-certified particle-size standards.
+- The median of few accepted acquisitions is not a robust characterization.
+- Lag-time units, correlation convention, scattering geometry, and solvent composition should be confirmed against the original instrument configuration before quantitative conclusions.
+- Rejected rows are intentionally retained for traceability and diagnostic context.
+
 ## `nupack_simulation/`
 
 - `rna_melt.py` — NUPACK-based RNA single-strand melting analysis across a temperature range and selected salt conditions; writes CSV results and plots.

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import re
 
 import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
@@ -147,6 +148,51 @@ def load_exp_file(path: str | Path) -> DLSExperiment:
     )
 
 
+def format_measurement_label(
+    measurement_name: str,
+    temperature_c: float | None = None,
+    design_hint: str | None = None,
+    state_hint: str | None = None,
+) -> str:
+    """Format a measurement name as temperature, design, and annealing state."""
+    temperature_match = re.search(r"[_-](\d+(?:\.\d+)?)C(?:[_-]|$)", measurement_name)
+    temperature_text = None
+    if temperature_c is not None:
+        temperature = float(temperature_c)
+        temperature_text = f"{temperature:.2f}".rstrip("0").rstrip(".")
+    elif temperature_match:
+        temperature_text = temperature_match.group(1)
+
+    design_match = re.search(r"(?:^|[_-])(3HAE|5HTB)(?:[_-]|$)", measurement_name, re.I)
+    design = design_match.group(1).upper() if design_match else None
+    if design is None and design_hint:
+        design = design_hint
+    if design is None:
+        cleaned = re.sub(r"^RNA[-_]origami[_-]?", "", measurement_name, flags=re.I)
+        cleaned = re.sub(r"[_-]?reacquired$", "", cleaned, flags=re.I)
+        design = re.sub(r"[_-]+", " ", cleaned).strip(" ,")
+
+    if re.search(r"(?:^|[_-])unann\w*(?:[_-]|$)", measurement_name, re.I):
+        state = "unannealed"
+    elif re.search(r"(?:^|[_-])annealed(?:[_-]|$)", measurement_name, re.I):
+        state = "annealed"
+    else:
+        state = state_hint
+
+    if "2.99e+003" in measurement_name.lower():
+        design = design_hint or "3HAE"
+        state = "annealed"
+
+    parts = []
+    if temperature_text:
+        parts.append(f"{temperature_text} °C")
+    if design:
+        parts.append(design)
+    if state:
+        parts.append(state)
+    return ", ".join(parts) if parts else re.sub(r"[_-]+", " ", measurement_name).strip()
+
+
 def measurement_overview(experiment: DLSExperiment) -> list[dict[str, object]]:
     """Summarize acquisition counts, time span, and measured temperature per block."""
     overview = []
@@ -206,8 +252,8 @@ def plot_autocorrelations(experiment: DLSExperiment):
         temperatures = np.asarray([item.temperature_c for item in acquisitions])
         axis.set_title(
             f"Sample {measurement_id}: "
-            f"{experiment.measurement_names[measurement_id]}\n"
-            f"{temperatures.mean():.2f} °C, n={len(acquisitions)}"
+            f"{format_measurement_label(experiment.measurement_names[measurement_id], temperatures.mean())}\n"
+            f"n={len(acquisitions)}"
         )
         axis.set_xscale("log")
         axis.set_xlabel("Lag time (s)")
@@ -237,7 +283,7 @@ def plot_median_correlation_comparison(experiment: DLSExperiment):
             color=color,
             linewidth=2.2,
             label=f"Sample {measurement_id}: "
-            f"{experiment.measurement_names[measurement_id]}",
+            f"{format_measurement_label(experiment.measurement_names[measurement_id], np.mean([item.temperature_c for item in acquisitions]))}",
         )
     axis.set_xscale("log")
     axis.set_xlabel("Lag time (s)")
@@ -290,7 +336,7 @@ def plot_autocorrelations_by_time(experiment: DLSExperiment):
         axis.set_xscale("log")
         axis.set_title(
             f"Sample {measurement_id}: "
-            f"{experiment.measurement_names[measurement_id]}"
+            f"{format_measurement_label(experiment.measurement_names[measurement_id], np.mean([item.temperature_c for item in acquisitions]))}"
         )
         axis.set_xlabel("Lag time (s)")
         axis.grid(True, which="both", alpha=0.25)
@@ -586,7 +632,10 @@ def plot_hydrodynamic_radii(results: list[dict[str, object]]):
                 bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.75},
             )
         axis.set_yscale("log")
-        axis.set_title(f"{rows[0]['sample']}: {rows[0]['measurement']}")
+        axis.set_title(
+            f"{rows[0]['sample']}: "
+            f"{format_measurement_label(str(rows[0]['measurement']), np.mean([float(row['temperature_c']) for row in rows]))}"
+        )
         axis.set_xlabel("Acquisition number")
         axis.grid(True, which="both", alpha=0.25)
         axis.legend(frameon=False)
@@ -654,7 +703,10 @@ def plot_accepted_polydispersity(results: list[dict[str, object]]):
                 va="center",
             )
         axis.set_ylim(0, 1)
-        axis.set_title(f"{rows[0]['sample']}: {rows[0]['measurement']}")
+        axis.set_title(
+            f"{rows[0]['sample']}: "
+            f"{format_measurement_label(str(rows[0]['measurement']), np.mean([float(row['temperature_c']) for row in rows]))}"
+        )
         axis.set_xlabel("Acquisition number")
         axis.grid(True, alpha=0.25)
     axes[0, 0].set_ylabel("Polydispersity index (PDI)")
