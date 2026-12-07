@@ -12,12 +12,23 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 
-EXCLUDED_SAMPLES = re.compile(r"\b[XS]4\b", re.IGNORECASE)
-PLOTTED_CONDITIONS = {"1x PBS", "LB", "DMEM", "DMEM with HEPES"}
+EXCLUDED_SAMPLES = re.compile(r"\b[XS][56]\b", re.IGNORECASE)
+EXCLUDED_WELLS = {"E11"}
+PLOTTED_CONDITIONS = {
+    "1x PBS",
+    "LB",
+    "DMEM",
+    "DMEM with HEPES",
+    "DMEM with antibiotics",
+}
 
 
 def _is_excluded(label: str) -> bool:
     return EXCLUDED_SAMPLES.search(label) is not None
+
+
+def _is_excluded_well(well: str) -> bool:
+    return well.strip().upper() in EXCLUDED_WELLS
 
 
 def _legend_label(condition: str) -> str:
@@ -30,6 +41,8 @@ def _legend_label(condition: str) -> str:
         return "DMEM"
     if re.search(r"\bsample\s+(?:x2|s2)\b", normalized):
         return "DMEM with HEPES"
+    if re.search(r"\bsample\s+(?:x3|s3)\b", normalized):
+        return "DMEM with antibiotics"
     return condition
 
 
@@ -46,12 +59,13 @@ def _read_tidy_csv(path: Path, value_column: str):
             raise ValueError(f"Expected columns in tidy CSV: {', '.join(sorted(required))}")
         for row in reader:
             condition = row["condition"].strip()
-            if not condition or _is_excluded(condition):
+            well = row["well"].strip()
+            if not condition or _is_excluded(condition) or _is_excluded_well(well):
                 continue
             value = float(row[value_column])
             time_hours = float(row["time_hours"])
             if math.isfinite(value) and math.isfinite(time_hours):
-                observations.append((condition, row["well"].strip(), time_hours, value))
+                observations.append((condition, well, time_hours, value))
     return observations
 
 
@@ -86,7 +100,7 @@ def _read_instrument_csv(path: Path):
         if len(row) < 3 or not row[0].strip() or not row[1].strip():
             continue
         well, condition = row[0].strip(), row[1].strip()
-        if _is_excluded(condition):
+        if _is_excluded(condition) or _is_excluded_well(well):
             continue
         for time_s, raw_value in zip(
             time_seconds, row[2 : 2 + measurement_count]
@@ -121,12 +135,12 @@ def load_observations(path: Path, value_column: str):
         observations = _read_tidy_csv(path, value_column)
     else:
         observations = _read_instrument_csv(path)
-    return _correct_by_standard_means(observations)
+    return _correct_by_baseline_means(observations)
 
 
-def _correction_standard(condition: str):
+def _correction_baseline(condition: str):
     normalized = condition.casefold()
-    if re.search(r"\bstandard\s+s[123]\b", normalized):
+    if re.search(r"\bstandard\s+s[1-4]\b", normalized):
         return None
     if "positive control" in normalized:
         return "S1"
@@ -138,36 +152,40 @@ def _correction_standard(condition: str):
         r"\bsample\s+(?:x2|s2)\b", normalized
     ):
         return "S3"
+    if re.search(r"\bsample\s+(?:x3|s3)\b", normalized):
+        return "S4"
     return None
 
 
-def _correct_by_standard_means(observations):
-    standard_values = defaultdict(lambda: defaultdict(list))
+def _correct_by_baseline_means(observations):
+    baseline_values = defaultdict(lambda: defaultdict(list))
     for condition, _, time_hours, value in observations:
-        standard = re.search(r"\bstandard\s+s([123])\b", condition, re.IGNORECASE)
-        if standard:
-            time_seconds = round(time_hours * 3600)
-            standard_values[f"S{standard.group(1)}"][time_seconds].append(value)
+        standard = re.search(r"\bstandard\s+s([1-4])\b", condition, re.IGNORECASE)
+        if not standard:
+            continue
+        baseline = f"S{standard.group(1)}"
+        time_seconds = round(time_hours * 3600)
+        baseline_values[baseline][time_seconds].append(value)
 
-    standard_means = {
-        standard: {
+    baseline_means = {
+        baseline: {
             time_seconds: statistics.mean(values)
             for time_seconds, values in time_values.items()
         }
-        for standard, time_values in standard_values.items()
+        for baseline, time_values in baseline_values.items()
     }
 
     corrected = []
     for condition, well, time_hours, value in observations:
-        standard = _correction_standard(condition)
-        if standard is None:
+        baseline = _correction_baseline(condition)
+        if baseline is None:
             corrected.append((condition, well, time_hours, value))
             continue
 
         time_seconds = round(time_hours * 3600)
-        if time_seconds not in standard_means.get(standard, {}):
+        if time_seconds not in baseline_means.get(baseline, {}):
             raise ValueError(
-                f"Missing Standard {standard} reading at {time_seconds} seconds "
+                f"Missing Standard {baseline} reading at {time_seconds} seconds "
                 f"for {condition!r}, well {well}"
             )
         condition = re.sub(
@@ -178,10 +196,10 @@ def _correct_by_standard_means(observations):
         ).strip()
         corrected.append(
             (
-                f"{condition} (corrected by Standard {standard})",
+                f"{condition} (corrected by Standard {baseline})",
                 well,
                 time_hours,
-                value - standard_means[standard][time_seconds],
+                value - baseline_means[baseline][time_seconds],
             )
         )
     return corrected
