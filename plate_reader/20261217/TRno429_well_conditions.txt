@@ -1,0 +1,48 @@
+A01 S1 Medium + E.coli 1e3
+B01 S1 Medium + E.coli 1e3
+C01 S1 Medium + E.coli 1e3
+D01 S2 Medium + E.coli 1e4
+E01 S2 Medium + E.coli 1e4
+F01 S2 Medium + E.coli 1e4
+A02 S3 Medium control
+A03 S3 Medium control
+A04 S3 Medium control
+B02 S4 HEK293 + E. coli 1e3, no gentamicin
+B03 S4 HEK293 + E. coli 1e3, no gentamicin
+B04 S4 HEK293 + E. coli 1e3, no gentamicin
+C02 S5 HEK293 + E. coli 1e3 + gentamicin 0.1 uL
+C03 S5 HEK293 + E. coli 1e3 + gentamicin 0.1 uL
+C04 S5 HEK293 + E. coli 1e3 + gentamicin 0.1 uL
+D02 S6 HEK293 + E. coli 1e3 + gentamicin 1 uL
+D03 S6 HEK293 + E. coli 1e3 + gentamicin 1 uL
+D04 S6 HEK293 + E. coli 1e3 + gentamicin 1 uL
+E02 S7 HEK293 + E. coli 1e3 + gentamicin 10 uL
+E03 S7 HEK293 + E. coli 1e3 + gentamicin 10 uL
+E04 S7 HEK293 + E. coli 1e3 + gentamicin 10 uL
+F02 S8 Medium + gentamicin 1 uL
+F03 S8 Medium + gentamicin 1 uL
+F04 S8 Medium + gentamicin 1 uL
+A05 S9 Medium + gentamicin 0.1 uL
+B05 S10 HEK293 + E. coli 1e4, no gentamicin
+C05 S11 HEK293 + E. coli 1e4 + gentamicin 0.1 uL
+D05 S12 HEK293 + E. coli 1e4 + gentamicin 1 uL
+E05 S13 HEK293 + E. coli 1e4 + gentamicin 10 uL
+F05 S14 Medium + gentamicin 10 uL
+A06 S9 Medium + gentamicin 0.1 uL
+B06 S10 HEK293 + E. coli 1e4, no gentamicin
+C06 S11 HEK293 + E. coli 1e4 + gentamicin 0.1 uL
+D06 S12 HEK293 + E. coli 1e4 + gentamicin 1 uL
+E06 S13 HEK293 + E. coli 1e4 + gentamicin 10 uL
+F06 S14 Medium + gentamicin 10 uL
+A07 S9 Medium + gentamicin 0.1 uL
+B07 S10 HEK293 + E. coli 1e4, no gentamicin
+C07 S11 HEK293 + E. coli 1e4 + gentamicin 0.1 uL
+D07 S12 HEK293 + E. coli 1e4 + gentamicin 1 uL
+E07 S13 HEK293 + E. coli 1e4 + gentamicin 10 uL
+F07 S14 Medium + gentamicin 10 uL
+A08 S15 Medium + E.coli 1e5
+B08 S15 Medium + E.coli 1e5
+C08 S15 Medium + E.coli 1e5
+D08 S16 Medium + E.coli 5e5
+E08 S16 Medium + E.coli 5e5
+F08 S16 Medium + E.coli 5e5

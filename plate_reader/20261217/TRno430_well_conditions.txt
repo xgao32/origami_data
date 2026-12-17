@@ -1,0 +1,48 @@
+A01 S1 HEK293, no E. coli or gentamicin
+B01 S1 HEK293, no E. coli or gentamicin
+C01 S1 HEK293, no E. coli or gentamicin
+D01 S2 HEK293 + gentamicin 0.1 uL, no E. coli
+E01 S2 HEK293 + gentamicin 0.1 uL, no E. coli
+F01 S2 HEK293 + gentamicin 0.1 uL, no E. coli
+A02 S99 old media
+B02 S3 HEK293 + E. coli 1e5, no gentamicin
+C02 S4 HEK293 + E. coli 1e5 + gentamicin 0.1 uL
+D02 S5 HEK293 + E. coli 1e5 + gentamicin 1 uL
+E02 S6 HEK293 + E. coli 1e5 + gentamicin 10 uL
+F02 S99 old media
+A03 S99 old media
+B03 S3 HEK293 + E. coli 1e5, no gentamicin
+C03 S4 HEK293 + E. coli 1e5 + gentamicin 0.1 uL
+D03 S5 HEK293 + E. coli 1e5 + gentamicin 1 uL
+E03 S6 HEK293 + E. coli 1e5 + gentamicin 10 uL
+F03 S99 old media
+A04 S99 old media
+B04 S3 HEK293 + E. coli 1e5, no gentamicin
+C04 S4 HEK293 + E. coli 1e5 + gentamicin 0.1 uL
+D04 S5 HEK293 + E. coli 1e5 + gentamicin 1 uL
+E04 S6 HEK293 + E. coli 1e5 + gentamicin 10 uL
+F04 S99 old media
+A05 S99 old media
+B05 S7 HEK293 + E. coli 5e5, no gentamicin
+C05 S8 HEK293 + E. coli 5e5 + gentamicin 0.1 uL
+D05 S9 HEK293 + E. coli 5e5 + gentamicin 1 uL
+E05 S10 HEK293 + E. coli 5e5 + gentamicin 10 uL
+F05 S99 old media
+A06 S99 old media
+B06 S7 HEK293 + E. coli 5e5, no gentamicin
+C06 S8 HEK293 + E. coli 5e5 + gentamicin 0.1 uL
+D06 S9 HEK293 + E. coli 5e5 + gentamicin 1 uL
+E06 S10 HEK293 + E. coli 5e5 + gentamicin 10 uL
+F06 S99 old media
+A07 S99 old media
+B07 S7 HEK293 + E. coli 5e5, no gentamicin
+C07 S8 HEK293 + E. coli 5e5 + gentamicin 0.1 uL
+D07 S9 HEK293 + E. coli 5e5 + gentamicin 1 uL
+E07 S10 HEK293 + E. coli 5e5 + gentamicin 10 uL
+F07 S99 old media
+A08 S11 HEK293 + gentamicin 1 uL, no E. coli
+B08 S11 HEK293 + gentamicin 1 uL, no E. coli
+C08 S11 HEK293 + gentamicin 1 uL, no E. coli
+D08 S12 HEK293 + gentamicin 10 uL, no E. coli
+E08 S12 HEK293 + gentamicin 10 uL, no E. coli
+F08 S12 HEK293 + gentamicin 10 uL, no E. coli

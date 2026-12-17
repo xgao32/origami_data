@@ -1,0 +1,54 @@
+User: USER,Path: C:\Program Files (x86)\BMG\CLARIOstar\User\Data,Test run no.: 429
+Test name: GAO_coculture_ecoli_hek293_dmem,Date: 17/12/2026,Time: 13:12:08
+,,
+Absorbance,Absorbance values are pathlength corrected!,
+,,
+Well,Content,Raw Data (600)
+A01,Sample X1,2.404
+A02,Blank B,2.079
+A03,Blank B,1.808
+A04,Blank B,1.62
+A05,Sample X5,1.591
+A06,Sample X5,1.751
+A07,Sample X5,1.933
+A08,Sample X3,2.187
+B01,Sample X1,2.092
+B02,Sample X8,2.014
+B03,Sample X8,1.562
+B04,Sample X8,1.49
+B05,Sample X12,1.32
+B06,Sample X12,1.386
+B07,Sample X12,1.624
+B08,Sample X3,2.774
+C01,Sample X1,2.065
+C02,Sample X9,1.899
+C03,Sample X9,1.453
+C04,Sample X9,1.159
+C05,Sample X13,1.175
+C06,Sample X13,1.208
+C07,Sample X13,1.404
+C08,Sample X3,2.692
+D01,Sample X2,2.066
+D02,Sample X10,1.931
+D03,Sample X10,1.436
+D04,Sample X10,1.292
+D05,Sample X14,1.149
+D06,Sample X14,1.21
+D07,Sample X14,1.544
+D08,Sample X4,2.712
+E01,Sample X2,2.265
+E02,Sample X11,1.998
+E03,Sample X11,1.549
+E04,Sample X11,1.442
+E05,Sample X15,1.253
+E06,Sample X15,1.275
+E07,Sample X15,1.62
+E08,Sample X4,2.826
+F01,Sample X2,2.472
+F02,Sample X6,2.099
+F03,Sample X6,1.834
+F04,Sample X6,1.726
+F05,Sample X7,1.741
+F06,Sample X7,1.614
+F07,Sample X7,1.763
+F08,Sample X4,3.03
